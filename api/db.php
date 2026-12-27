@@ -1,8 +1,12 @@
 <?php
 session_start();
 
-Class DB
+class DB
 {
+    // private $dsn = "mysql:host=localhost;dbname=school_system;charset=utf8";
+    // private $table;
+    // private $pdo;
+
     protected $pdo;
     protected $table;
 
@@ -20,7 +24,7 @@ Class DB
         $dbname   = 'school_system';
 
         $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
-        
+
         $this->pdo = new PDO($dsn, $user, $password, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -66,18 +70,19 @@ Class DB
         }
     }
 
-    function count(...$arg){
-        $sql="select count(*) from `$this->table` ";
-        if(isset($arg[0])){
-            if(is_array($arg[0])){
-                $tmp=$this->arrayToSql($arg[0]);
-                $sql .= " where " . implode(" && ",$tmp);
-            }else{
-                $sql .=$arg[0];
+    function count(...$arg)
+    {
+        $sql = "select count(*) from `$this->table` ";
+        if (isset($arg[0])) {
+            if (is_array($arg[0])) {
+                $tmp = $this->arrayToSql($arg[0]);
+                $sql .= " where " . implode(" && ", $tmp);
+            } else {
+                $sql .= $arg[0];
             }
         }
-        if(isset($arg[1])){
-            $sql .=$arg[1];
+        if (isset($arg[1])) {
+            $sql .= $arg[1];
         }
         return $this->pdo->query($sql)->fetchColumn();
     }
@@ -122,7 +127,11 @@ Class DB
     }
 }
 
-function q($sql){
+function q($sql)
+{
+    // $dsn = "mysql:host=localhost;dbname=school_system;charset=utf8";
+    // $pdo = new PDO($dsn, 'root', '');
+
     $host   = getenv('DB_HOST') ?: '127.0.0.1';
     $port   = getenv('DB_PORT') ?: '3306';
     $user   = getenv('DB_USERNAME') ?: 'root';
@@ -150,5 +159,3 @@ $Assignment = new DB('assignments');
 $Submission = new DB('submissions');
 $Material = new DB('materials');
 $Grade = new DB('grades');
-
-?>
