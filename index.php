@@ -54,13 +54,13 @@
                     <?php if (isset($_SESSION['admin'])): ?>
                         <p style="margin-bottom: 10px;">管理者：<?= $_SESSION['admin']; ?></p>
                         <button class="btn-accent" style="width:100%; margin-bottom:10px;" onclick="lo('back.php')">進入管理後台</button>
-                        <button style="width:100%;" onclick="lo('./api/logout.php')">登出系統</button>
+                        <button style="width:100%;" onclick="location.href='./api/logout.php'">登出系統</button>
                     <?php elseif (isset($_SESSION['user'])): ?>
                         <p style="margin-bottom: 10px;">歡迎，<?= $_SESSION['user']['name']; ?>！</p>
-                        <button style="width:100%;" onclick="lo('./api/logout.php')">登出系統</button>
+                        <button style="width:100%;" onclick="location.href='./api/logout.php'">登出系統</button>
                     <?php else: ?>
                         <p style="margin-bottom: 10px; color: #666;">尚未登入</p>
-                        <button style="width:100%;" onclick="lo('?do=login')">立即登入</button>
+                        <button style="width:100%;" onclick="location.href='?do=login'">立即登入</button>
                     <?php endif; ?>
                 </div>
             </aside>

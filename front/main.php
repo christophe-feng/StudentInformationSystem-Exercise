@@ -32,7 +32,7 @@
 
         <div class="login-prompt cent">
             <?php if(!isset($_SESSION['user'])): ?>
-                <button class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem;" onclick="lo('?do=login')">立即登入系統</button>
+                <button class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem;" onclick="location.href='?do=login'">立即登入系統</button>
             <?php else: ?>
                 <div class="user-welcome">
                     <p>您好，<span style="font-weight: bold; font-size: 1.2rem; color: var(--accent);"><?= $_SESSION['user']['name']; ?></span> 先生/小姐</p>
