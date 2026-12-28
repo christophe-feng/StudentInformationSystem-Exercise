@@ -21,17 +21,22 @@ $grades = $Grade->all();
             <td>操作</td>
         </tr>
         <?php foreach ($grades as $g): ?>
-            <?php 
-                $student = $User->find($g['student_id']); 
-                $course = $Course->find($g['course_id']); 
+            <?php
+            $student = $User->find($g['student_id']);
+            $course = $Course->find($g['course_id']);
             ?>
             <tr class="cent">
                 <td><?= $student['name'] ?? '未命名學生'; ?></td>
                 <td><?= $course['name'] ?? '未定義課程'; ?></td>
                 <td>
                     <?php
-                        $types = ['midterm'=>'期中考', 'final'=>'期末考', 'quiz'=>'小考', 'other'=>'其他'];
-                        echo $types[$g['type']] ?? '其他';
+                    $types = [
+                        'midterm' => '期中考',
+                        'final' => '期末考',
+                        'quiz' => '小考',
+                        'other' => '其他'
+                    ];
+                    echo $types[$g['type']] ?? '其他';
                     ?>
                 </td>
                 <td style="<?= $g['score'] < 60 ? 'color:red;' : ''; ?>"><?= $g['score']; ?></td>
